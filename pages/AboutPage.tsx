@@ -31,19 +31,18 @@ const values = [
   }
 ];
 
-// Fix: Use React.FC to satisfy TypeScript's strict checking of the 'key' prop when rendering components in a list
 const ValueCard: React.FC<{ value: typeof values[0], index: number }> = ({ value, index }) => {
   const x = useMotionValue(0);
   const y = useMotionValue(0);
-  const rotateX = useSpring(useTransform(y, [-0.5, 0.5], [15, -15]), { damping: 15 });
-  const rotateY = useSpring(useTransform(x, [-0.5, 0.5], [-15, 15]), { damping: 15 });
+  const rotateX = useSpring(useTransform(y, [-0.5, 0.5], [15, -15]), { damping: 20 });
+  const rotateY = useSpring(useTransform(x, [-0.5, 0.5], [-15, 15]), { damping: 20 });
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 30 }}
+      initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
-      transition={{ delay: index * 0.1 }}
       viewport={{ once: true }}
+      transition={{ delay: index * 0.05 }}
       style={{ rotateX, rotateY, perspective: 1000 }}
       onMouseMove={(e) => {
         const rect = e.currentTarget.getBoundingClientRect();
@@ -51,7 +50,7 @@ const ValueCard: React.FC<{ value: typeof values[0], index: number }> = ({ value
         y.set((e.clientY - rect.top) / rect.height - 0.5);
       }}
       onMouseLeave={() => { x.set(0); y.set(0); }}
-      className="relative p-10 rounded-[40px] bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 shadow-2xl overflow-hidden group h-full"
+      className="relative p-10 rounded-[40px] bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 shadow-2xl overflow-hidden group h-full transform-gpu"
     >
       <div className={`absolute -top-10 -right-10 w-40 h-40 bg-gradient-to-br ${value.color} opacity-10 blur-3xl group-hover:opacity-30 transition-opacity duration-500`} />
       <div className={`w-16 h-16 rounded-3xl bg-gradient-to-br ${value.color} flex items-center justify-center text-white mb-8 shadow-xl group-hover:scale-110 transition-transform duration-500`}>
@@ -66,7 +65,6 @@ const ValueCard: React.FC<{ value: typeof values[0], index: number }> = ({ value
 };
 
 export const AboutPage: React.FC = () => {
-  const containerRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll();
   const yImage = useTransform(scrollYProgress, [0, 1], [0, -100]);
 
@@ -80,9 +78,9 @@ export const AboutPage: React.FC = () => {
       <section className="relative min-h-[70vh] flex items-center justify-center text-center px-6">
         <div className="max-w-4xl z-10">
             <motion.div
-              initial={{ scale: 0.9, opacity: 0 }}
+              initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              transition={{ duration: 0.8 }}
+              transition={{ duration: 0.6 }}
             >
                 <span className="text-blue-500 font-bold uppercase tracking-[0.3em] text-sm mb-6 block">Primartech : L'histoire d'un pionnier</span>
                 <h1 className="text-6xl md:text-8xl font-black text-slate-900 dark:text-white mb-8 tracking-tighter leading-none">
@@ -102,12 +100,14 @@ export const AboutPage: React.FC = () => {
           <div className="grid lg:grid-cols-2 gap-20 items-center">
             <motion.div 
               style={{ y: yImage }}
-              className="relative aspect-square rounded-[60px] overflow-hidden shadow-2xl"
+              className="relative aspect-square rounded-[60px] overflow-hidden shadow-2xl transform-gpu"
             >
               <img 
-                src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=1000" 
+                src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=1000&fm=webp" 
                 className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-1000"
                 alt="Notre équipe"
+                loading="lazy"
+                decoding="async"
               />
               <div className="absolute inset-0 bg-blue-600/20 mix-blend-multiply" />
             </motion.div>
@@ -158,7 +158,7 @@ export const AboutPage: React.FC = () => {
 
       <section className="py-24 text-center">
           <div className="container mx-auto px-6">
-              <div className="max-w-3xl mx-auto p-16 rounded-[50px] bg-blue-600 text-white shadow-3xl shadow-blue-500/40">
+              <div className="max-w-3xl mx-auto p-16 rounded-[50px] bg-blue-600 text-white shadow-3xl shadow-blue-500/40 transform-gpu">
                 <Rocket size={48} className="mx-auto mb-8 animate-bounce" />
                 <h3 className="text-4xl font-black mb-6">Prêt à écrire le prochain chapitre ?</h3>
                 <p className="text-blue-100 mb-10 text-lg">Votre transformation digitale commence par une simple conversation.</p>

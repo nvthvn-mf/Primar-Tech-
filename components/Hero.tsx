@@ -3,8 +3,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion, Variants } from 'framer-motion';
 import { 
-  ArrowRight, Terminal, Globe, Zap, Code2, 
-  Lock, Smartphone, Cloud, Database, BarChart3, Cpu, Sparkles 
+  ArrowRight, Terminal, Globe, Zap, Lock, Smartphone, Cloud, Database, BarChart3, Cpu, Sparkles 
 } from 'lucide-react';
 
 export const Hero: React.FC = () => {
@@ -13,38 +12,37 @@ export const Hero: React.FC = () => {
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.15,
-        delayChildren: 0.3,
+        staggerChildren: 0.1,
+        delayChildren: 0.1,
       },
     },
   };
 
   const itemVariants: Variants = {
-    hidden: { opacity: 0, y: 30, filter: 'blur(10px)' },
+    hidden: { opacity: 0, y: 20 },
     visible: { 
       opacity: 1, 
       y: 0, 
-      filter: 'blur(0px)',
       transition: { 
-        duration: 0.8, 
-        ease: [0.22, 1, 0.36, 1] as [number, number, number, number]
+        duration: 0.6, 
+        ease: [0.22, 1, 0.36, 1]
       }
     },
   };
 
   const orbitalIcons = [
     { Icon: Lock, color: 'text-emerald-500', label: 'Sécurité', delay: 0 },
-    { Icon: Smartphone, color: 'text-blue-400', label: 'Mobile', delay: 0.5 },
-    { Icon: Cloud, color: 'text-sky-500', label: 'Cloud', delay: 1 },
-    { Icon: Database, color: 'text-indigo-500', label: 'Data', delay: 1.5 },
-    { Icon: BarChart3, color: 'text-amber-500', label: 'Analytics', delay: 2 },
-    { Icon: Cpu, color: 'text-purple-500', label: 'IA', delay: 2.5 },
-    { Icon: Globe, color: 'text-cyan-500', label: 'Web', delay: 3 },
-    { Icon: Sparkles, color: 'text-pink-500', label: 'Design', delay: 3.5 },
+    { Icon: Smartphone, color: 'text-blue-400', label: 'Mobile', delay: 0.2 },
+    { Icon: Cloud, color: 'text-sky-500', label: 'Cloud', delay: 0.4 },
+    { Icon: Database, color: 'text-indigo-500', label: 'Data', delay: 0.6 },
+    { Icon: BarChart3, color: 'text-amber-500', label: 'Analytics', delay: 0.8 },
+    { Icon: Cpu, color: 'text-purple-500', label: 'IA', delay: 1 },
+    { Icon: Globe, color: 'text-cyan-500', label: 'Web', delay: 1.2 },
+    { Icon: Sparkles, color: 'text-pink-500', label: 'Design', delay: 1.4 },
   ];
 
   return (
-    <section className="relative min-h-[95vh] flex items-center pt-24 pb-16 overflow-hidden">
+    <section className="hero-section relative min-h-[95vh] flex items-center pt-24 pb-16 overflow-hidden">
       <div className="absolute inset-0 -z-10">
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:40px_40px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]" />
         <div className="absolute left-0 right-0 top-0 -z-10 m-auto h-[400px] w-[400px] rounded-full bg-blue-500 opacity-10 blur-[120px]" />
@@ -106,13 +104,12 @@ export const Hero: React.FC = () => {
             </motion.div>
           </motion.div>
 
-          {/* Right Content */}
           <div className="flex-1 relative w-full max-w-[550px] aspect-square flex items-center justify-center">
             <motion.div
-              initial={{ opacity: 0, scale: 0.8 }}
+              initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 1.5, ease: "easeOut" }}
-              className="relative w-full h-full flex items-center justify-center"
+              transition={{ duration: 1, ease: "easeOut" }}
+              className="relative w-full h-full flex items-center justify-center transform-gpu"
             >
               <motion.div 
                 animate={{ rotate: 360 }}
@@ -136,8 +133,8 @@ export const Hero: React.FC = () => {
                     key={i}
                     initial={{ opacity: 0, scale: 0 }}
                     animate={{ opacity: 1, scale: 1, x, y }}
-                    transition={{ delay: 1 + (i * 0.1), duration: 0.8 }}
-                    className="absolute z-20"
+                    transition={{ delay: 0.5 + (i * 0.05), duration: 0.5 }}
+                    className="absolute z-20 transform-gpu"
                   >
                     <motion.div
                       animate={{ 
@@ -145,13 +142,12 @@ export const Hero: React.FC = () => {
                         rotate: [0, 5, -5, 0]
                       }}
                       transition={{ 
-                        duration: 3 + Math.random() * 2, 
+                        duration: 4, 
                         repeat: Infinity, 
                         ease: "easeInOut",
                         delay: item.delay
                       }}
                       className="p-3 bg-white dark:bg-slate-900 backdrop-blur-xl rounded-xl border border-slate-200 dark:border-slate-800 shadow-xl group hover:border-blue-500/50 transition-colors"
-                      title={item.label}
                     >
                       <item.Icon className={`${item.color} group-hover:scale-110 transition-transform`} size={24} />
                     </motion.div>
@@ -159,24 +155,20 @@ export const Hero: React.FC = () => {
                 );
               })}
 
-              <div className="relative w-56 h-56 md:w-72 md:h-72 rounded-full bg-gradient-to-br from-blue-600 via-blue-500 to-purple-600 p-[2px] shadow-[0_0_60px_rgba(59,130,246,0.4)]">
+              <div className="relative w-56 h-56 md:w-72 md:h-72 rounded-full bg-gradient-to-br from-blue-600 via-blue-500 to-purple-600 p-[2px] shadow-[0_0_60px_rgba(59,130,246,0.3)]">
                 <div className="w-full h-full rounded-full bg-slate-50 dark:bg-slate-950 flex items-center justify-center overflow-hidden">
                   <motion.div
                     animate={{ 
-                      scale: [1, 1.2, 1],
-                      opacity: [0.2, 0.5, 0.2]
+                      scale: [1, 1.1, 1],
+                      opacity: [0.2, 0.4, 0.2]
                     }}
-                    transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                    transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
                     className="absolute inset-0 bg-blue-500 rounded-full blur-[80px]"
                   />
                   <div className="relative flex flex-col items-center">
-                    <motion.span 
-                      animate={{ opacity: [1, 0.7, 1] }}
-                      transition={{ duration: 2, repeat: Infinity }}
-                      className="text-5xl md:text-6xl font-black dark:text-white text-slate-900 tracking-tighter"
-                    >
+                    <span className="text-5xl md:text-6xl font-black dark:text-white text-slate-900 tracking-tighter">
                       101
-                    </motion.span>
+                    </span>
                     <div className="h-1 w-12 bg-blue-500 my-2 rounded-full" />
                     <span className="text-[10px] font-bold tracking-[0.4em] uppercase dark:text-blue-400 text-blue-600">
                       Core Engine
@@ -184,21 +176,6 @@ export const Hero: React.FC = () => {
                   </div>
                 </div>
               </div>
-
-              {[...Array(12)].map((_, i) => (
-                <motion.div
-                  key={i}
-                  className="absolute w-1.5 h-1.5 bg-blue-500 rounded-full"
-                  animate={{ rotate: 360 }}
-                  style={{
-                    originX: "0px",
-                    originY: "130px",
-                    top: "calc(50% - 130px)",
-                    left: "50%",
-                  }}
-                  transition={{ duration: 10 + i, repeat: Infinity, ease: "linear" }}
-                />
-              ))}
             </motion.div>
           </div>
         </div>

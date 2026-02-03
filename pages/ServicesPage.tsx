@@ -1,10 +1,10 @@
 
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-// Fix: Added Rocket to the lucide-react import to resolve "Cannot find name 'Rocket'" error on line 64
 import { 
   Monitor, Smartphone, ShieldCheck, Cloud, Database, BarChart3, 
-  Code2, Search, Briefcase, Zap, CheckCircle2, ArrowRight, Settings, Users, Layers, Rocket
+  Code2, Search, Zap, CheckCircle2, ArrowRight, Settings, Users, Layers, Rocket
 } from 'lucide-react';
 
 const detailedServices = [
@@ -73,7 +73,6 @@ export const ServicesPage: React.FC = () => {
       exit={{ opacity: 0 }}
       className="pt-24 pb-32"
     >
-      {/* Hero Section */}
       <section className="relative py-24 px-6 text-center overflow-hidden">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[120%] h-full bg-gradient-to-b from-blue-500/5 to-transparent blur-3xl -z-10" />
         <div className="container mx-auto max-w-4xl">
@@ -93,7 +92,6 @@ export const ServicesPage: React.FC = () => {
         </div>
       </section>
 
-      {/* Services Grid */}
       <section className="py-24 px-6 bg-slate-50/50 dark:bg-slate-900/20">
         <div className="container mx-auto">
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -122,12 +120,10 @@ export const ServicesPage: React.FC = () => {
                   ))}
                 </ul>
                 <div className="pt-6 border-t border-slate-100 dark:border-slate-800">
-                  <button className="flex items-center text-blue-600 font-bold group/btn">
-                    En savoir plus <ArrowRight size={18} className="ml-2 group-hover/btn:translate-x-2 transition-transform" />
-                  </button>
+                  <Link to="/contact" className="flex items-center text-blue-600 font-bold group/btn">
+                    Discuter de ce service <ArrowRight size={18} className="ml-2 group-hover/btn:translate-x-2 transition-transform" />
+                  </Link>
                 </div>
-                
-                {/* Decorative background number */}
                 <div className="absolute -bottom-10 -right-10 text-[180px] font-black text-slate-100 dark:text-slate-800/50 -z-10 group-hover:text-blue-500/10 transition-colors select-none">
                   {i + 1}
                 </div>
@@ -137,7 +133,6 @@ export const ServicesPage: React.FC = () => {
         </div>
       </section>
 
-      {/* Methodology Section */}
       <section className="py-32 px-6">
         <div className="container mx-auto">
           <div className="flex flex-col lg:flex-row gap-20 items-center">
@@ -149,9 +144,9 @@ export const ServicesPage: React.FC = () => {
               <p className="text-lg text-slate-600 dark:text-slate-400 mb-10 leading-relaxed">
                 Pas de magie, juste de la rigueur. Notre approche Agile nous permet de rester flexibles tout en garantissant une qualité irréprochable.
               </p>
-              <button className="px-8 py-4 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-2xl font-black shadow-xl">
-                Voir nos études de cas
-              </button>
+              <Link to="/contact" className="inline-block px-8 py-4 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-2xl font-black shadow-xl">
+                Demander un audit gratuit
+              </Link>
             </div>
             
             <div className="lg:w-2/3 grid sm:grid-cols-2 gap-8">
@@ -170,22 +165,6 @@ export const ServicesPage: React.FC = () => {
         </div>
       </section>
 
-      {/* Tech Stack Horizontal Scroll */}
-      <section className="py-24 bg-blue-600 overflow-hidden">
-        <div className="container mx-auto px-6 mb-12 flex items-center justify-between text-white">
-          <h3 className="text-3xl font-black tracking-tight">Notre Stack Technique</h3>
-          <Zap className="text-white/50 animate-pulse" />
-        </div>
-        <div className="flex space-x-12 animate-infinite-scroll whitespace-nowrap">
-          {['React', 'Node.js', 'AWS', 'Python', 'TailwindCSS', 'TypeScript', 'Next.js', 'Docker', 'Kubernetes', 'Firebase', 'PostgreSQL', 'Figma'].map((tech, i) => (
-            <div key={i} className="text-5xl font-black text-white/20 hover:text-white/100 transition-colors cursor-default">
-              {tech}
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Final CTA */}
       <section className="py-32 px-6 text-center">
         <div className="max-w-3xl mx-auto">
           <Users className="mx-auto mb-8 text-blue-600" size={48} />
@@ -194,12 +173,12 @@ export const ServicesPage: React.FC = () => {
             Prenons rendez-vous pour une consultation gratuite de 30 minutes sur vos besoins digitaux.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
-            <button className="px-10 py-5 bg-blue-600 text-white rounded-2xl font-black shadow-2xl shadow-blue-500/40 hover:scale-105 transition-transform">
+            <Link to="/contact" className="px-10 py-5 bg-blue-600 text-white rounded-2xl font-black shadow-2xl shadow-blue-500/40 hover:scale-105 transition-transform">
               Réserver un créneau
-            </button>
-            <button className="px-10 py-5 bg-white dark:bg-slate-900 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-800 rounded-2xl font-black hover:bg-slate-50 transition-colors">
-              Nos tarifs
-            </button>
+            </Link>
+            <Link to="/contact" className="px-10 py-5 bg-white dark:bg-slate-900 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-800 rounded-2xl font-black hover:bg-slate-50 transition-colors">
+              Obtenir nos tarifs
+            </Link>
           </div>
         </div>
       </section>

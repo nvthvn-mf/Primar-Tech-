@@ -1,5 +1,6 @@
 
 import React, { useRef } from 'react';
+import { Link } from 'react-router-dom';
 import { motion, useScroll, useTransform, useSpring, useMotionValue } from 'framer-motion';
 import { Target, Lightbulb, ShieldCheck, Rocket, ChevronRight, Globe2, Cpu, Users2, History, Award, CheckCircle2 } from 'lucide-react';
 
@@ -67,7 +68,6 @@ export const AboutPage: React.FC = () => {
   const containerRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll();
   const yImage = useTransform(scrollYProgress, [0, 1], [0, -100]);
-  const opacityText = useTransform(scrollYProgress, [0, 0.2], [1, 0.8]);
 
   return (
     <motion.div
@@ -76,7 +76,6 @@ export const AboutPage: React.FC = () => {
       exit={{ opacity: 0 }}
       className="pt-24 pb-32 overflow-hidden"
     >
-      {/* Hero Section About */}
       <section className="relative min-h-[70vh] flex items-center justify-center text-center px-6">
         <div className="max-w-4xl z-10">
             <motion.div
@@ -94,12 +93,9 @@ export const AboutPage: React.FC = () => {
                 </p>
             </motion.div>
         </div>
-        
-        {/* Decorative background for About Hero */}
         <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_50%_50%,rgba(59,130,246,0.1)_0%,transparent_50%)]" />
       </section>
 
-      {/* Philosophy Section */}
       <section className="py-24 bg-white dark:bg-slate-900/30">
         <div className="container mx-auto px-6">
           <div className="grid lg:grid-cols-2 gap-20 items-center">
@@ -145,7 +141,6 @@ export const AboutPage: React.FC = () => {
         </div>
       </section>
 
-      {/* Values Section */}
       <section className="py-24">
         <div className="container mx-auto px-6">
             <div className="text-center mb-20">
@@ -160,37 +155,15 @@ export const AboutPage: React.FC = () => {
         </div>
       </section>
 
-      {/* Stats with Parallax background */}
-      <section className="py-32 relative overflow-hidden bg-slate-900 text-white rounded-[60px] mx-6">
-        <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=1000')] bg-cover bg-center opacity-10" />
-        <div className="container mx-auto px-6 relative z-10">
-            <div className="grid md:grid-cols-3 gap-16 text-center">
-                <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }}>
-                    <div className="text-7xl font-black mb-4">10+</div>
-                    <div className="text-blue-400 font-bold uppercase tracking-widest text-sm">Années d'Expérience</div>
-                </motion.div>
-                <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} transition={{ delay: 0.1 }} viewport={{ once: true }}>
-                    <div className="text-7xl font-black mb-4">150+</div>
-                    <div className="text-blue-400 font-bold uppercase tracking-widest text-sm">Projets Réussis</div>
-                </motion.div>
-                <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} transition={{ delay: 0.2 }} viewport={{ once: true }}>
-                    <div className="text-7xl font-black mb-4">50+</div>
-                    <div className="text-blue-400 font-bold uppercase tracking-widest text-sm">Experts Passionnés</div>
-                </motion.div>
-            </div>
-        </div>
-      </section>
-
-      {/* Call to Action Final */}
       <section className="py-24 text-center">
           <div className="container mx-auto px-6">
               <div className="max-w-3xl mx-auto p-16 rounded-[50px] bg-blue-600 text-white shadow-3xl shadow-blue-500/40">
                 <Rocket size={48} className="mx-auto mb-8 animate-bounce" />
                 <h3 className="text-4xl font-black mb-6">Prêt à écrire le prochain chapitre ?</h3>
                 <p className="text-blue-100 mb-10 text-lg">Votre transformation digitale commence par une simple conversation.</p>
-                <button className="px-10 py-5 bg-white text-blue-600 rounded-2xl font-black hover:scale-105 transition-transform">
+                <Link to="/contact" className="inline-block px-10 py-5 bg-white text-blue-600 rounded-2xl font-black hover:scale-105 transition-transform">
                     Lancer mon projet
-                </button>
+                </Link>
               </div>
           </div>
       </section>

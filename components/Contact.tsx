@@ -1,12 +1,13 @@
 
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Send, MapPin, Phone, Mail } from 'lucide-react';
+import { Send, MapPin, Phone, Mail, ArrowRight } from 'lucide-react';
 
 export const Contact: React.FC = () => {
   return (
     <section id="contact" className="py-24 relative overflow-hidden">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[150%] h-[150%] bg-blue-600/5 blur-[120px] -z-10" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[150%] h-[150%] bg-blue-600/5 blur-[120px] -z-10" />
       <div className="container mx-auto px-6">
         <div className="bg-white dark:bg-slate-900/50 backdrop-blur-xl p-8 md:p-16 rounded-[40px] border border-slate-100 dark:border-slate-800 shadow-2xl dark:shadow-none">
           <div className="grid lg:grid-cols-2 gap-16">
@@ -48,46 +49,18 @@ export const Contact: React.FC = () => {
               </div>
             </div>
 
-            <form className="space-y-6">
-              <div className="grid md:grid-cols-2 gap-6">
-                <div>
-                  <label className="block text-sm font-medium text-slate-600 dark:text-slate-400 mb-2">Nom complet</label>
-                  <input 
-                    type="text" 
-                    className="w-full bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 rounded-xl px-5 py-4 focus:outline-none focus:border-blue-500 dark:focus:border-blue-500 text-slate-900 dark:text-white transition-colors"
-                    placeholder="John Doe"
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-slate-600 dark:text-slate-400 mb-2">Email professionnel</label>
-                  <input 
-                    type="email" 
-                    className="w-full bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 rounded-xl px-5 py-4 focus:outline-none focus:border-blue-500 dark:focus:border-blue-500 text-slate-900 dark:text-white transition-colors"
-                    placeholder="john@entreprise.com"
-                  />
-                </div>
+            <div className="flex flex-col justify-center">
+              <div className="p-10 bg-slate-50 dark:bg-slate-800/50 rounded-[40px] border border-slate-100 dark:border-slate-800 text-center">
+                <h4 className="text-2xl font-black mb-4 text-slate-900 dark:text-white">Une demande spécifique ?</h4>
+                <p className="text-slate-600 dark:text-slate-400 mb-8">
+                  Accédez à notre formulaire détaillé pour obtenir un devis personnalisé ou une consultation technique.
+                </p>
+                <Link to="/contact" className="w-full py-5 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-2xl transition-all shadow-xl shadow-blue-500/20 flex items-center justify-center space-x-2">
+                  <span>Accéder au formulaire complet</span>
+                  <ArrowRight size={20} />
+                </Link>
               </div>
-              <div>
-                <label className="block text-sm font-medium text-slate-600 dark:text-slate-400 mb-2">Sujet</label>
-                <input 
-                  type="text" 
-                  className="w-full bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 rounded-xl px-5 py-4 focus:outline-none focus:border-blue-500 dark:focus:border-blue-500 text-slate-900 dark:text-white transition-colors"
-                  placeholder="Comment pouvons-nous vous aider ?"
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-slate-600 dark:text-slate-400 mb-2">Message</label>
-                <textarea 
-                  rows={4}
-                  className="w-full bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 rounded-xl px-5 py-4 focus:outline-none focus:border-blue-500 dark:focus:border-blue-500 text-slate-900 dark:text-white transition-colors resize-none"
-                  placeholder="Parlez-nous de votre projet..."
-                />
-              </div>
-              <button className="w-full py-5 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl transition-all shadow-xl shadow-blue-500/20 flex items-center justify-center space-x-2 transform active:scale-[0.98]">
-                <span>Envoyer le message</span>
-                <Send size={18} />
-              </button>
-            </form>
+            </div>
           </div>
         </div>
       </div>

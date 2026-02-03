@@ -1,4 +1,6 @@
+
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { motion, Variants } from 'framer-motion';
 import { 
   ArrowRight, Terminal, Globe, Zap, Code2, 
@@ -6,7 +8,6 @@ import {
 } from 'lucide-react';
 
 export const Hero: React.FC = () => {
-  // Fix: Explicitly type variants as Variants to resolve type inference issues with transition properties
   const containerVariants: Variants = {
     hidden: { opacity: 0 },
     visible: {
@@ -18,7 +19,6 @@ export const Hero: React.FC = () => {
     },
   };
 
-  // Fix: Use Variants type and cast ease to a tuple of 4 numbers for cubic-bezier definition
   const itemVariants: Variants = {
     hidden: { opacity: 0, y: 30, filter: 'blur(10px)' },
     visible: { 
@@ -45,7 +45,6 @@ export const Hero: React.FC = () => {
 
   return (
     <section className="relative min-h-[95vh] flex items-center pt-24 pb-16 overflow-hidden">
-      {/* Dynamic Background Grid */}
       <div className="absolute inset-0 -z-10">
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:40px_40px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]" />
         <div className="absolute left-0 right-0 top-0 -z-10 m-auto h-[400px] w-[400px] rounded-full bg-blue-500 opacity-10 blur-[120px]" />
@@ -54,7 +53,6 @@ export const Hero: React.FC = () => {
       <div className="container mx-auto px-6">
         <div className="flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-20">
           
-          {/* Left Content */}
           <motion.div 
             variants={containerVariants}
             initial="hidden"
@@ -93,22 +91,22 @@ export const Hero: React.FC = () => {
               variants={itemVariants}
               className="flex flex-wrap gap-5"
             >
-              <button className="group relative px-10 py-5 bg-slate-900 dark:bg-white text-white dark:text-slate-950 rounded-full font-bold overflow-hidden transition-all shadow-2xl shadow-blue-500/30">
+              <Link to="/contact" className="group relative px-10 py-5 bg-slate-900 dark:bg-white text-white dark:text-slate-950 rounded-full font-bold overflow-hidden transition-all shadow-2xl shadow-blue-500/30">
                 <span className="relative z-10 flex items-center text-lg">
                   Lancer le projet
                   <ArrowRight size={22} className="ml-2 group-hover:translate-x-1 transition-transform" />
                 </span>
                 <div className="absolute inset-0 bg-gradient-to-r from-blue-600 to-purple-600 opacity-0 group-hover:opacity-100 transition-opacity" />
-              </button>
+              </Link>
               
-              <button className="flex items-center px-8 py-4 text-slate-900 dark:text-white font-bold hover:text-blue-600 dark:hover:text-blue-400 transition-all hover:scale-105">
+              <Link to="/services" className="flex items-center px-8 py-4 text-slate-900 dark:text-white font-bold hover:text-blue-600 dark:hover:text-blue-400 transition-all hover:scale-105">
                 <Zap size={18} className="mr-2 fill-current" />
                 Stack Technique
-              </button>
+              </Link>
             </motion.div>
           </motion.div>
 
-          {/* Right Content: Advanced Orbital Engine */}
+          {/* Right Content */}
           <div className="flex-1 relative w-full max-w-[550px] aspect-square flex items-center justify-center">
             <motion.div
               initial={{ opacity: 0, scale: 0.8 }}
@@ -116,7 +114,6 @@ export const Hero: React.FC = () => {
               transition={{ duration: 1.5, ease: "easeOut" }}
               className="relative w-full h-full flex items-center justify-center"
             >
-              {/* Spinning Rings */}
               <motion.div 
                 animate={{ rotate: 360 }}
                 transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
@@ -128,10 +125,9 @@ export const Hero: React.FC = () => {
                 className="absolute w-[75%] h-[75%] rounded-full border border-slate-500/10"
               />
 
-              {/* 8 Thématique Orbital Icons */}
               {orbitalIcons.map((item, i) => {
                 const angle = (i * 45) * (Math.PI / 180);
-                const radius = 180; // Distance from center
+                const radius = 180;
                 const x = Math.cos(angle) * radius;
                 const y = Math.sin(angle) * radius;
 
@@ -163,7 +159,6 @@ export const Hero: React.FC = () => {
                 );
               })}
 
-              {/* The Central Orb (The Core) */}
               <div className="relative w-56 h-56 md:w-72 md:h-72 rounded-full bg-gradient-to-br from-blue-600 via-blue-500 to-purple-600 p-[2px] shadow-[0_0_60px_rgba(59,130,246,0.4)]">
                 <div className="w-full h-full rounded-full bg-slate-50 dark:bg-slate-950 flex items-center justify-center overflow-hidden">
                   <motion.div
@@ -190,17 +185,14 @@ export const Hero: React.FC = () => {
                 </div>
               </div>
 
-              {/* Orbital Dots */}
               {[...Array(12)].map((_, i) => (
                 <motion.div
                   key={i}
                   className="absolute w-1.5 h-1.5 bg-blue-500 rounded-full"
-                  animate={{
-                    rotate: 360,
-                  }}
+                  animate={{ rotate: 360 }}
                   style={{
                     originX: "0px",
-                    originY: "130px", // Offset to orbit
+                    originY: "130px",
                     top: "calc(50% - 130px)",
                     left: "50%",
                   }}

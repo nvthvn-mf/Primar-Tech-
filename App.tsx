@@ -7,6 +7,7 @@ import { Footer } from './components/Footer';
 import { Home } from './pages/Home';
 import { AboutPage } from './pages/AboutPage';
 import { ServicesPage } from './pages/ServicesPage';
+import { ContactPage } from './pages/ContactPage';
 import { ScrollToTop } from './components/ScrollToTop';
 
 const AnimatedRoutes = ({ isDark, toggleTheme }: { isDark: boolean, toggleTheme: () => void }) => {
@@ -23,6 +24,7 @@ const AnimatedRoutes = ({ isDark, toggleTheme }: { isDark: boolean, toggleTheme:
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/services" element={<ServicesPage />} />
+            <Route path="/contact" element={<ContactPage />} />
           </Routes>
         </AnimatePresence>
       </main>

@@ -1,5 +1,5 @@
 
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { 
   Send, Mail, Phone, MapPin, MessageSquare, 
@@ -36,7 +36,17 @@ const faqs = [
   { q: "Proposez-vous de la maintenance ?", a: "Absolument. Tous nos projets incluent une garantie de maintenance et un support évolutif." }
 ];
 
+const projectTypes = ['Web', 'Mobile', 'Logiciel', 'Cyber', 'Audit', 'IA'];
+
 export const ContactPage: React.FC = () => {
+  const [selectedType, setSelectedType] = useState<string | null>(null);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    console.log("Formulaire soumis avec le type :", selectedType);
+    // Logique d'envoi ici
+  };
+
   return (
     <motion.div
       initial={{ opacity: 0 }}
@@ -119,12 +129,13 @@ export const ContactPage: React.FC = () => {
               className="lg:col-span-7"
             >
               <div className="bg-white dark:bg-slate-900 rounded-[50px] p-8 md:p-12 border border-slate-100 dark:border-slate-800 shadow-2xl relative overflow-hidden">
-                <form className="space-y-8 relative z-10">
+                <form onSubmit={handleSubmit} className="space-y-8 relative z-10">
                   <div className="grid md:grid-cols-2 gap-8">
                     <div className="space-y-2">
                       <label className="text-sm font-black text-slate-900 dark:text-white uppercase tracking-wider pl-1">Nom Complet</label>
                       <input 
                         type="text" 
+                        required
                         placeholder="Ex: Marc Koffi"
                         className="w-full bg-slate-50 dark:bg-slate-800/50 border-2 border-slate-100 dark:border-slate-800 rounded-2xl px-6 py-4 focus:outline-none focus:border-blue-500 focus:bg-white dark:focus:bg-slate-800 transition-all text-slate-900 dark:text-white"
                       />
@@ -133,6 +144,7 @@ export const ContactPage: React.FC = () => {
                       <label className="text-sm font-black text-slate-900 dark:text-white uppercase tracking-wider pl-1">Email Professionnel</label>
                       <input 
                         type="email" 
+                        required
                         placeholder="Ex: marc@entreprise.com"
                         className="w-full bg-slate-50 dark:bg-slate-800/50 border-2 border-slate-100 dark:border-slate-800 rounded-2xl px-6 py-4 focus:outline-none focus:border-blue-500 focus:bg-white dark:focus:bg-slate-800 transition-all text-slate-900 dark:text-white"
                       />
@@ -140,17 +152,28 @@ export const ContactPage: React.FC = () => {
                   </div>
 
                   <div className="space-y-4">
-                    <label className="text-sm font-black text-slate-900 dark:text-white uppercase tracking-wider pl-1">Type de Projet</label>
+                    <label className="text-sm font-black text-slate-900 dark:text-white uppercase tracking-wider pl-1">
+                      Type de Projet {selectedType && <span className="text-blue-500 lowercase font-medium ml-2">— sélectionné: {selectedType}</span>}
+                    </label>
                     <div className="flex flex-wrap gap-3">
-                      {['Web', 'Mobile', 'Logiciel', 'Cyber', 'Audit', 'IA'].map((type) => (
-                        <button
-                          key={type}
-                          type="button"
-                          className="px-6 py-2 rounded-full border-2 border-slate-100 dark:border-slate-800 text-sm font-bold text-slate-600 dark:text-slate-400 hover:border-blue-500 hover:text-blue-500 transition-all"
-                        >
-                          {type}
-                        </button>
-                      ))}
+                      {projectTypes.map((type) => {
+                        const isSelected = selectedType === type;
+                        return (
+                          <button
+                            key={type}
+                            type="button"
+                            onClick={() => setSelectedType(type)}
+                            className={`px-6 py-2 rounded-full border-2 transition-all text-sm font-bold flex items-center gap-2 ${
+                              isSelected 
+                                ? 'bg-blue-600 border-blue-600 text-white shadow-lg shadow-blue-500/30 scale-105' 
+                                : 'border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:border-blue-500/50 hover:text-blue-500'
+                            }`}
+                          >
+                            {isSelected && <CheckCircle2 size={14} />}
+                            {type}
+                          </button>
+                        );
+                      })}
                     </div>
                   </div>
 
@@ -158,6 +181,7 @@ export const ContactPage: React.FC = () => {
                     <label className="text-sm font-black text-slate-900 dark:text-white uppercase tracking-wider pl-1">Votre Message</label>
                     <textarea 
                       rows={5}
+                      required
                       placeholder="Décrivez brièvement votre projet et vos objectifs..."
                       className="w-full bg-slate-50 dark:bg-slate-800/50 border-2 border-slate-100 dark:border-slate-800 rounded-3xl px-6 py-4 focus:outline-none focus:border-blue-500 focus:bg-white dark:focus:bg-slate-800 transition-all text-slate-900 dark:text-white resize-none"
                     />
@@ -168,7 +192,10 @@ export const ContactPage: React.FC = () => {
                     <span>En soumettant, vous acceptez notre politique de confidentialité.</span>
                   </div>
 
-                  <button className="w-full py-6 bg-slate-900 dark:bg-blue-600 text-white rounded-3xl font-black text-xl shadow-2xl hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center space-x-3 group">
+                  <button 
+                    type="submit"
+                    className="w-full py-6 bg-slate-900 dark:bg-blue-600 text-white rounded-3xl font-black text-xl shadow-2xl hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center space-x-3 group"
+                  >
                     <span>Envoyer la demande</span>
                     <Send size={24} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
                   </button>

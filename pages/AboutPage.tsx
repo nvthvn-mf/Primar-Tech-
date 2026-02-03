@@ -31,7 +31,8 @@ const values = [
   }
 ];
 
-const ValueCard = ({ value, index }: { value: typeof values[0], index: number }) => {
+// Fix: Use React.FC to satisfy TypeScript's strict checking of the 'key' prop when rendering components in a list
+const ValueCard: React.FC<{ value: typeof values[0], index: number }> = ({ value, index }) => {
   const x = useMotionValue(0);
   const y = useMotionValue(0);
   const rotateX = useSpring(useTransform(y, [-0.5, 0.5], [15, -15]), { damping: 15 });
@@ -125,7 +126,7 @@ export const AboutPage: React.FC = () => {
                   Fondée en Côte d'Ivoire avec une ambition panafricaine, <span className="font-bold text-slate-900 dark:text-white">Primartech</span> est née de la conviction que la technologie est le levier de croissance le plus puissant de notre siècle.
                 </p>
                 <p>
-                  Notre méthodologie n'est pas linéaire. Elle est itérative, centrée sur l'humain et propulsée par l'excellence technique. Nous ne livrons pas seulement du code ; nous livrons de la valeur stratégique.
+                  Notre méthodologie n'est pas linéaire. Elle est itérative, centrée on l'humain et propulsée par l'excellence technique. Nous ne livrons pas seulement du code ; nous livrons de la valeur stratégique.
                 </p>
                 <ul className="space-y-4 mt-8">
                     {['Expertise locale, standard mondial', 'Accompagnement de bout en bout', 'Innovation éthique et responsable'].map((item, i) => (

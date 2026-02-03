@@ -13,7 +13,8 @@ const projects: PortfolioItem[] = [
   { id: 6, title: 'Smart Home App', category: 'Application Mobile', image: 'https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&q=80&w=800' },
 ];
 
-const ProjectCard3D = ({ project, index }: { project: PortfolioItem, index: number }) => {
+// Fix: Use React.FC to satisfy TypeScript's strict checking of the 'key' prop when rendering components in a list
+const ProjectCard3D: React.FC<{ project: PortfolioItem, index: number }> = ({ project, index }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   
   // Motion values for tracking mouse

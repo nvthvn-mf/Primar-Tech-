@@ -28,7 +28,8 @@ const testimonials: Testimonial[] = [
   },
 ];
 
-const TestimonialCard = ({ testimonial, index }: { testimonial: Testimonial, index: number }) => {
+// Fix: Use React.FC to satisfy TypeScript's strict checking of the 'key' prop when rendering components in a list
+const TestimonialCard: React.FC<{ testimonial: Testimonial, index: number }> = ({ testimonial, index }) => {
   const cardRef = useRef<HTMLDivElement>(null);
   
   // Mouse tracking motion values

@@ -24,13 +24,13 @@ export const Navbar: React.FC<NavbarProps> = ({ isDark, toggleTheme }) => {
 
   const navLinks = [
     { name: 'Accueil', href: '/' },
+    { name: 'Services', href: '/services' },
     { name: 'À Propos', href: '/about' },
   ];
 
-  // For sections on home page
   const sectionLinks = [
-    { name: 'Services', href: '/#services' },
     { name: 'Projets', href: '/#portfolio' },
+    { name: 'Contact', href: '/#contact' },
   ];
 
   return (

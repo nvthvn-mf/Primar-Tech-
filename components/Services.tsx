@@ -1,45 +1,28 @@
 
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Monitor, Smartphone, Lock, Cloud, Database, BarChart3 } from 'lucide-react';
+import { Monitor, Smartphone, Lock, Cloud, Database, BarChart3, ArrowRight } from 'lucide-react';
 import { Service } from '../types';
 
 const services: Service[] = [
   {
     id: 'web',
     title: 'Développement Web',
-    description: 'Sites web modernes, performants et intuitifs basés sur les dernières technologies (React, Next.js, Node.js).',
+    description: 'Sites web modernes, performants et intuitifs basés sur les dernières technologies.',
     icon: <Monitor className="w-8 h-8" />,
   },
   {
     id: 'mobile',
     title: 'Applications Mobiles',
-    description: 'Conception d\'apps mobiles natives et hybrides offrant une expérience utilisateur exceptionnelle.',
+    description: 'Conception d\'apps mobiles natives offrant une expérience utilisateur exceptionnelle.',
     icon: <Smartphone className="w-8 h-8" />,
   },
   {
     id: 'cyber',
     title: 'Cybersécurité',
-    description: 'Protection de vos données et de vos infrastructures contre les menaces numériques sophistiquées.',
+    description: 'Protection de vos données contre les menaces numériques les plus sophistiquées.',
     icon: <Lock className="w-8 h-8" />,
-  },
-  {
-    id: 'cloud',
-    title: 'Cloud Solutions',
-    description: 'Migration et gestion de vos infrastructures cloud pour une scalabilité et une disponibilité maximale.',
-    icon: <Cloud className="w-8 h-8" />,
-  },
-  {
-    id: 'data',
-    title: 'Data & Intelligence',
-    description: 'Analyse de données et intégration d\'intelligence artificielle pour optimiser vos décisions.',
-    icon: <Database className="w-8 h-8" />,
-  },
-  {
-    id: 'consulting',
-    title: 'Conseil Digital',
-    description: 'Accompagnement stratégique pour réussir votre transformation numérique de A à Z.',
-    icon: <BarChart3 className="w-8 h-8" />,
   },
 ];
 
@@ -50,23 +33,27 @@ export const Services: React.FC = () => {
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
           <div className="max-w-2xl">
             <h2 className="text-blue-500 font-bold tracking-widest uppercase text-sm mb-4">Nos Services</h2>
-            <h3 className="text-4xl md:text-5xl font-bold text-slate-900 dark:text-white">Des solutions sur mesure pour votre succès</h3>
+            <h3 className="text-4xl md:text-5xl font-black text-slate-900 dark:text-white tracking-tighter">Des solutions sur mesure.</h3>
           </div>
-          <p className="text-slate-600 dark:text-slate-400 max-w-md">
-            Nous combinons créativité et rigueur technique pour propulser votre entreprise dans l'ère du tout-numérique.
-          </p>
+          <Link 
+            to="/services" 
+            className="group flex items-center text-blue-600 font-bold text-lg hover:underline"
+          >
+            Voir tous les services
+            <ArrowRight className="ml-2 group-hover:translate-x-2 transition-transform" />
+          </Link>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid md:grid-cols-3 gap-8">
           {services.map((service, index) => (
             <motion.div
               key={service.id}
-              initial={{ opacity: 0, scale: 0.95 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              transition={{ delay: index * 0.05 }}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ delay: index * 0.1 }}
               viewport={{ once: true }}
               whileHover={{ y: -10 }}
-              className="p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 shadow-xl shadow-slate-200/50 dark:shadow-none transition-all hover:border-blue-500/50 group"
+              className="p-8 rounded-[40px] bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 shadow-xl transition-all hover:border-blue-500/50 group"
             >
               <div className="w-16 h-16 bg-blue-500/10 rounded-2xl flex items-center justify-center text-blue-600 dark:text-blue-500 mb-6 group-hover:bg-blue-600 group-hover:text-white transition-colors">
                 {service.icon}
@@ -75,10 +62,10 @@ export const Services: React.FC = () => {
               <p className="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
                 {service.description}
               </p>
-              <a href="#" className="text-blue-600 dark:text-blue-500 font-semibold flex items-center group/link">
+              <Link to="/services" className="text-blue-600 dark:text-blue-500 font-semibold flex items-center group/link">
                 En savoir plus
                 <div className="ml-2 w-0 group-hover/link:w-6 h-[2px] bg-blue-600 dark:bg-blue-500 transition-all overflow-hidden" />
-              </a>
+              </Link>
             </motion.div>
           ))}
         </div>

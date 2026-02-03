@@ -6,6 +6,7 @@ import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { Home } from './pages/Home';
 import { AboutPage } from './pages/AboutPage';
+import { ServicesPage } from './pages/ServicesPage';
 
 const AnimatedRoutes = ({ isDark, toggleTheme }: { isDark: boolean, toggleTheme: () => void }) => {
   const location = useLocation();
@@ -19,6 +20,7 @@ const AnimatedRoutes = ({ isDark, toggleTheme }: { isDark: boolean, toggleTheme:
           <Routes location={location} key={location.pathname}>
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<AboutPage />} />
+            <Route path="/services" element={<ServicesPage />} />
           </Routes>
         </AnimatePresence>
       </main>
@@ -75,7 +77,6 @@ const App: React.FC = () => {
 
         <AnimatedRoutes isDark={isDark} toggleTheme={toggleTheme} />
 
-        {/* Global Background Decorative Elements */}
         <div className="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
           <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-blue-600/5 dark:bg-blue-600/10 rounded-full blur-[120px]" />
           <div className="absolute bottom-[10%] right-[-5%] w-[30%] h-[30%] bg-purple-600/5 dark:bg-purple-600/10 rounded-full blur-[120px]" />

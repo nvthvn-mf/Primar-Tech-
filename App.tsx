@@ -7,12 +7,14 @@ import { Footer } from './components/Footer';
 import { Home } from './pages/Home';
 import { AboutPage } from './pages/AboutPage';
 import { ServicesPage } from './pages/ServicesPage';
+import { ScrollToTop } from './components/ScrollToTop';
 
 const AnimatedRoutes = ({ isDark, toggleTheme }: { isDark: boolean, toggleTheme: () => void }) => {
   const location = useLocation();
 
   return (
     <div className="min-h-screen flex flex-col">
+      <ScrollToTop />
       <Navbar isDark={isDark} toggleTheme={toggleTheme} />
       
       <main className="flex-grow">
